@@ -148,6 +148,7 @@ class PreferencesDialog:
         self.__display_style_box = self.__builder.get_object("boxDisplayStyle")
         self.__lookup_table_orientation = self.__builder.get_object("LookupTableOrientation")
         self.__lookup_table_page_size = self.__builder.get_object("LookupTablePageSize")
+        self.__candidate_font_size = self.__builder.get_object("CandidateFontSize")
 
         self.__dynamic_adjust = self.__builder.get_object("DynamicAdjust")
         self.__remember_every_input = self.__builder.get_object("RememberEveryInput")
@@ -161,6 +162,7 @@ class PreferencesDialog:
 
         self.__lookup_table_orientation.set_active(self.__get_value("lookup-table-orientation"))
         self.__lookup_table_page_size.set_value(self.__get_value("lookup-table-page-size"))
+        self.__candidate_font_size.set_value(self.__get_value("candidate-font-size"))
         self.__display_style.set_active(self.__get_value("display-style"))
 
         self.__dynamic_adjust.set_active(self.__get_value("dynamic-adjust"))
@@ -183,12 +185,23 @@ class PreferencesDialog:
         def __lookup_table_page_size_changed_cb(adjustment):
             self.__set_value("lookup-table-page-size", int(adjustment.get_value()))
 
+        def __candidate_font_size_changed_cb(widget):
+            size = int(widget.get_value())
+            self.__set_value("candidate-font-size", size)
+            try:
+                panel = Gio.Settings.new("org.freedesktop.ibus.panel")
+                panel.set_string("custom-font", "Sans %d" % size)
+                panel.set_boolean("use-custom-font", True)
+            except Exception:
+                pass
+
         def __sort_candidate_option_changed_cb(widget):
             self.__set_value("sort-candidate-option", widget.get_active())
 
         self.__display_style.connect("changed", __display_size_changed_cb)
         self.__lookup_table_orientation.connect("changed", __lookup_table_orientation_changed_cb)
         self.__lookup_table_page_size.connect("value-changed", __lookup_table_page_size_changed_cb)
+        self.__candidate_font_size.connect("value-changed", __candidate_font_size_changed_cb)
         self.__sort_candidate_option.connect("changed", __sort_candidate_option_changed_cb)
 
     def __init_pinyin(self):

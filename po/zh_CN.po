@@ -792,3 +792,6 @@ msgstr "设置 IBus 注音首选项"
 
 #~ msgid "http://ibus.googlecode.com"
 #~ msgstr "http://ibus.googlecode.com"
+
+msgid "Candidate font size (px):"
+msgstr "候选框文字大小（像素）："

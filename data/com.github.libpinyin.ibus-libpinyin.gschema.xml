@@ -262,6 +262,11 @@
       <default>600</default>
       <summary>Sending Cloud request with delay</summary>
     </key>
+    <key name="candidate-font-size" type="i">
+      <range min="8" max="72"/>
+      <default>32</default>
+      <summary>Candidate window font size in pixels</summary>
+    </key>
   </schema>
   <schema path="/com/github/libpinyin/ibus-libpinyin/libbopomofo/" id="com.github.libpinyin.ibus-libpinyin.libbopomofo">
     <key name="auxiliary-select-key-f" type="i">
@@ -440,6 +445,11 @@
       <range min="200" max="2000"/>
       <default>600</default>
       <summary>Sending Cloud request with delay</summary>
+    </key>
+    <key name="candidate-font-size" type="i">
+      <range min="8" max="72"/>
+      <default>32</default>
+      <summary>Candidate window font size in pixels</summary>
     </key>
   </schema>
 </schemalist>
