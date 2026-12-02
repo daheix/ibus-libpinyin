@@ -380,6 +380,12 @@ CloudCandidates::resetCloudResponseParser ()
 
     m_input_source = input_source;
 
+    /* 本地云路由统一返回 Google InputTools 格式 */
+    if (!m_editor->m_config.cloudRequestUrl ().empty ()) {
+        m_parser = new GoogleCloudCandidatesResponseJsonParser (CLOUD_INPUT_SOURCE_GOOGLE);
+        return;
+    }
+
     if (input_source == CLOUD_INPUT_SOURCE_BAIDU)
         m_parser = new BaiduCloudCandidatesResponseJsonParser (input_source);
     else if (input_source == CLOUD_INPUT_SOURCE_GOOGLE ||
@@ -440,6 +446,10 @@ CloudCandidates::processCandidates (std::vector<EnhancedCandidate> & candidates)
 
     if (m_last_requested_pinyin == full_pinyin_text) {
         /* do not request again and update cached ones */
+
+        if (m_editor->m_config.cloudCandidatesFirst () &&
+            m_editor->m_lookup_table.cursorPos () == 0)
+            pos = candidates.begin ();
 
         for (int i = 0; i < m_candidates.size (); ++i){
             EnhancedCandidate candidate = m_candidates[i];
@@ -553,7 +563,15 @@ CloudCandidates::cloudAsyncRequest (gpointer user_data)
     /* cache the last request string */
     m_last_requested_pinyin = data->requested_pinyin;
 
-    gchar *query_request = m_parser->getRequestString (data->requested_pinyin, number);
+    gchar *query_request = NULL;
+    const std::string & custom_url = m_editor->m_config.cloudRequestUrl ();
+    if (!custom_url.empty ()) {
+        gchar *escaped = g_uri_escape_string (data->requested_pinyin, NULL, TRUE);
+        query_request = g_strdup_printf (custom_url.c_str (), escaped, number);
+        g_free (escaped);
+    } else {
+        query_request = m_parser->getRequestString (data->requested_pinyin, number);
+    }
 
     /* cancel message if there is a pending one */
     if (m_message) {
@@ -601,7 +619,15 @@ void
 CloudCandidates::cloudSyncRequest (const gchar* pinyin, std::vector<EnhancedCandidate> & candidates)
 {
     guint number = m_editor->m_config.cloudCandidatesNumber ();
-    gchar *query_request = m_parser->getRequestString (pinyin, number);
+    gchar *query_request = NULL;
+    const std::string & custom_url = m_editor->m_config.cloudRequestUrl ();
+    if (!custom_url.empty ()) {
+        gchar *escaped = g_uri_escape_string (pinyin, NULL, TRUE);
+        query_request = g_strdup_printf (custom_url.c_str (), escaped, number);
+        g_free (escaped);
+    } else {
+        query_request = m_parser->getRequestString (pinyin, number);
+    }
     SoupMessage *msg = soup_message_new ("GET", query_request);
 
     GInputStream *stream = soup_session_send (m_session, msg, NULL, NULL);

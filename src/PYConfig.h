@@ -109,6 +109,8 @@ public:
     CloudInputSource cloudInputSource (void) const { return m_cloud_input_source; }
     guint cloudCandidatesNumber (void) const    { return m_cloud_candidates_number; }
     guint cloudRequestDelayTime (void) const    { return m_cloud_request_delay_time; }
+    std::string cloudRequestUrl (void) const    { return m_cloud_request_url; }
+    gboolean cloudCandidatesFirst (void) const  { return m_cloud_candidates_first; }
 
 protected:
     bool read (const gchar * name, bool defval);
@@ -189,6 +191,8 @@ protected:
     CloudInputSource m_cloud_input_source;
     guint m_cloud_candidates_number;
     guint m_cloud_request_delay_time;
+    std::string m_cloud_request_url;
+    gboolean m_cloud_candidates_first;
 };
 
 

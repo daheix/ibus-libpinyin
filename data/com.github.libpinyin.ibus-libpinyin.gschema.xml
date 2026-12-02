@@ -262,6 +262,15 @@
       <default>600</default>
       <summary>Sending Cloud request with delay</summary>
     </key>
+    <key name="cloud-request-url" type="s">
+      <default>''</default>
+      <summary>Custom Cloud Request URL</summary>
+      <description>Optional URL template for cloud candidates; use %s for pinyin and %d for candidate count. Empty keeps the built-in provider.</description>
+    </key>
+    <key name="cloud-candidates-first" type="b">
+      <default>false</default>
+      <summary>Show Cloud Candidates First</summary>
+    </key>
     <key name="candidate-font-size" type="i">
       <range min="8" max="72"/>
       <default>32</default>
@@ -445,6 +454,15 @@
       <range min="200" max="2000"/>
       <default>600</default>
       <summary>Sending Cloud request with delay</summary>
+    </key>
+    <key name="cloud-request-url" type="s">
+      <default>''</default>
+      <summary>Custom Cloud Request URL</summary>
+      <description>Optional URL template for cloud candidates; use %s for pinyin and %d for candidate count. Empty keeps the built-in provider.</description>
+    </key>
+    <key name="cloud-candidates-first" type="b">
+      <default>false</default>
+      <summary>Show Cloud Candidates First</summary>
     </key>
     <key name="candidate-font-size" type="i">
       <range min="8" max="72"/>

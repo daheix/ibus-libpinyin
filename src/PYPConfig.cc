@@ -81,6 +81,8 @@ const gchar * const CONFIG_INIT_ENABLE_CLOUD_INPUT   = "enable-cloud-input";
 const gchar * const CONFIG_CLOUD_INPUT_SOURCE        = "cloud-input-source";
 const gchar * const CONFIG_CLOUD_CANDIDATES_NUMBER   = "cloud-candidates-number";
 const gchar * const CONFIG_CLOUD_REQUEST_DELAY_TIME  = "cloud-request-delay-time";
+const gchar * const CONFIG_CLOUD_REQUEST_URL         = "cloud-request-url";
+const gchar * const CONFIG_CLOUD_CANDIDATES_FIRST    = "cloud-candidates-first";
 
 const pinyin_option_t PINYIN_DEFAULT_OPTION =
         PINYIN_INCOMPLETE |
@@ -178,6 +180,8 @@ LibPinyinConfig::initDefaultValues (void)
     m_cloud_candidates_number = 1;
     m_cloud_input_source = CLOUD_INPUT_SOURCE_BAIDU;
     m_cloud_request_delay_time = 600;
+    m_cloud_request_url = "";
+    m_cloud_candidates_first = FALSE;
 }
 
 static const struct {
@@ -356,6 +360,8 @@ LibPinyinConfig::readDefaultValues (void)
         m_cloud_request_delay_time = 600;
         g_warn_if_reached ();
     }
+    m_cloud_request_url = read (CONFIG_CLOUD_REQUEST_URL, "");
+    m_cloud_candidates_first = read (CONFIG_CLOUD_CANDIDATES_FIRST, false);
 #endif
 }
 
@@ -456,6 +462,12 @@ LibPinyinConfig::valueChanged (const std::string &schema_id,
             m_cloud_request_delay_time = 600;
             g_warn_if_reached ();
         }
+    }
+    else if (CONFIG_CLOUD_REQUEST_URL == name) {
+        m_cloud_request_url = normalizeGVariant (value, std::string (""));
+    }
+    else if (CONFIG_CLOUD_CANDIDATES_FIRST == name) {
+        m_cloud_candidates_first = normalizeGVariant (value, false);
     }
     /* fuzzy pinyin */
     else if (CONFIG_FUZZY_PINYIN == name) {
