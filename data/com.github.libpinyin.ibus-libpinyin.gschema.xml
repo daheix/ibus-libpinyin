@@ -272,7 +272,7 @@
       <summary>Show Cloud Candidates First</summary>
     </key>
     <key name="candidate-font-size" type="i">
-      <range min="8" max="72"/>
+      <range min="8" max="200"/>
       <default>32</default>
       <summary>Candidate window font size in pixels</summary>
     </key>
@@ -465,7 +465,7 @@
       <summary>Show Cloud Candidates First</summary>
     </key>
     <key name="candidate-font-size" type="i">
-      <range min="8" max="72"/>
+      <range min="8" max="200"/>
       <default>32</default>
       <summary>Candidate window font size in pixels</summary>
     </key>
